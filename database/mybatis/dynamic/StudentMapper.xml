@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!--
+    动态 SQL —— SQL 不是固定的，根据传入条件动态拼接
+
+    核心标签：
+    - <where>   自动加 WHERE，并且去掉开头多余的 AND/OR
+    - <if>      判断字段非 null 才拼进 SQL
+    - <foreach> 把集合拼成 IN (1,2,3) 这种
+-->
+<mapper namespace="database.mybatis.dynamic.StudentMapper">
+
+    <!--
+        动态条件查询
+        <where> 里每个 <if> 判断：条件对象里这个字段有值（test 表达式为真）才拼进去。
+        test="name != null"  = name 不是 null 才加 "name LIKE ..."
+        好处：用 <where> 不用手写 WHERE，第一个条件前面的 AND 会被自动去掉，
+             不会出现 "WHERE AND name LIKE ..." 这种错误 SQL
+    -->
+    <select id="search" parameterType="database.mybatis.dynamic.SearchCriteria"
+            resultType="database.mybatis.basic.Student">
+        SELECT id, name, age, score FROM students_jdbc
+        <where>
+            <if test="name != null and name != ''">
+                AND name LIKE CONCAT('%', #{name}, '%')
+            </if>
+            <if test="age != null">
+                AND age = #{age}
+            </if>
+            <if test="minScore != null">
+                AND score &gt;= #{minScore}
+            </if>
+        </where>
+    </select>
+
+    <!--
+        批量按 id 查询：用 <foreach> 把 List<Integer> 拼成 IN (1, 2, 3)
+        collection="list"  = 遍历传入的集合
+        item="id"          = 每个元素叫 id
+        open / close       = 首尾括号 ( 和 )
+        separator          = 元素之间的分隔符 ,
+    -->
+    <select id="selectByIds" resultType="database.mybatis.basic.Student">
+        SELECT id, name, age, score FROM students_jdbc
+        WHERE id IN
+        <foreach collection="list" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </select>
+
+</mapper>

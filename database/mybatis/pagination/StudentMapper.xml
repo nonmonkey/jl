@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!--
+    分页查询 = LIMIT offset, size + 动态条件
+
+    两个要点：
+    1. LIMIT offset, size 实现分页
+    2. <sql> + <include> 把重复的 WHERE 抽出来，查询和 count 共用，不写两遍
+-->
+<mapper namespace="database.mybatis.pagination.StudentMapper">
+
+    <!--
+        把动态 WHERE 条件抽成一个片段，id 随便起，这里叫 whereClause
+        注意：片段里不写 WHERE 关键字，只写条件（用 <where> 包裹）
+        因为分页查询传的参数是 c.xxx（@Param 起的名字）
+    -->
+    <sql id="whereClause">
+        <where>
+            <if test="c.name != null and c.name != ''">
+                AND name LIKE CONCAT('%', #{c.name}, '%')
+            </if>
+            <if test="c.age != null">
+                AND age = #{c.age}
+            </if>
+            <if test="c.minScore != null">
+                AND score &gt;= #{c.minScore}
+            </if>
+        </where>
+    </sql>
+
+    <!-- 分页查询：SELECT ... + 共用的 WHERE + LIMIT -->
+    <select id="searchPage" resultType="database.mybatis.basic.Student">
+        SELECT id, name, age, score FROM students_jdbc
+        <include refid="whereClause"/>
+        ORDER BY id
+        LIMIT #{offset}, #{size}
+    </select>
+
+    <!-- 查总数：算总页数用，同样复用 WHERE -->
+    <select id="count" resultType="int">
+        SELECT COUNT(*) FROM students_jdbc
+        <include refid="whereClause"/>
+    </select>
+
+</mapper>

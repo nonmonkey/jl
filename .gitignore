@@ -15,4 +15,4 @@ target/
 .DS_Store
 
 # 测试文件
-/Test.java
+/test/Test.java

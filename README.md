@@ -1,26 +1,24 @@
-Iterable（接口）
-↑
-Collection（接口）
-├── List（接口）──────── 有序、可重复、有索引
-│   ├── ArrayList（类）⭐ 最常用
-│   ├── LinkedList（类）⭐ 常用（也实现了 Deque）
-│   ├── Vector（类）【旧】
-│   └── Stack（类）【旧】
-│
-├── Set（接口）───────── 无序、不可重复
-│   ├── HashSet（类）⭐ 最常用
-│   ├── LinkedHashSet（类）── 保持插入顺序
-│   └── TreeSet（类）────── 自动排序
-│
-└── Queue（接口）──────── 队列（FIFO）
-        ├── Deque（接口）──── 双端队列
-        │   ├── ArrayDeque（类）⭐ 推荐
-        │   └── LinkedList（类）← 上面已列出
-        └── PriorityQueue（类）── 优先级队列
+# 运行示例 —— 两种方法
 
-Map (接口) ─────────────── 键值对（独立体系，不继承 Collection）
-├── HashMap (类) ⭐ 最常用
-├── LinkedHashMap (类)
-├── TreeMap (类)
-├── Hashtable (类) 【旧】
-└── ConcurrentHashMap (类) 【并发专用】
+## 方法 1：IDEA 点运行（推荐）
+
+打开 `.java` 文件，`main` 方法左边的**绿色三角**，点一下就跑。
+
+## 方法 2：命令行（jl 根目录执行）
+
+**跑 Test（无依赖）**
+
+```powershell
+javac -encoding UTF-8 test\Test.java
+java test.Test
+```
+
+**跑 JDBC 示例（连数据库）**
+
+```powershell
+# 编译（一次全编）
+javac -encoding UTF-8 -cp "C:\Users\lenovo\.m2\repository\com\mysql\mysql-connector-j\8.4.0\mysql-connector-j-8.4.0.jar" database\jdbc\crud\*.java database\jdbc\batch\*.java
+
+# 运行（把类名换成要跑的那个）
+java -cp ".;C:\Users\lenovo\.m2\repository\com\mysql\mysql-connector-j\8.4.0\mysql-connector-j-8.4.0.jar" database.jdbc.crud.InsertDemo
+```

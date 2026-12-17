@@ -1,0 +1,7 @@
+# 开发环境配置：只写和主配置"不一样"的部分（覆盖）
+logging:
+  level:
+    com.example.app: DEBUG      # 开发时日志开详细
+
+app:
+  version: 1.0-dev

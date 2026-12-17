@@ -1,0 +1,80 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-04T14:34:01.747+08:00  INFO 6732 --- [app-demo] [           main] com.example.app.DemoApplication          : Starting DemoApplication v1.0 using Java 17.0.21 with PID 6732 (C:\Users\lenovo\Desktop\code\jl\springboot\target\springboot-demo-1.0.jar started by lenovo in C:\Users\lenovo\Desktop\code\jl\springboot)
+2026-12-04T14:34:01.752+08:00 DEBUG 6732 --- [app-demo] [           main] com.example.app.DemoApplication          : Running with Spring Boot v3.3.5, Spring v6.1.14
+2026-12-04T14:34:01.755+08:00  INFO 6732 --- [app-demo] [           main] com.example.app.DemoApplication          : The following 1 profile is active: "dev"
+2026-12-04T14:34:03.355+08:00  INFO 6732 --- [app-demo] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-04T14:34:03.538+08:00  INFO 6732 --- [app-demo] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 157 ms. Found 1 JPA repository interface.
+2026-12-04T14:34:05.308+08:00  INFO 6732 --- [app-demo] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 9030 (http)
+2026-12-04T14:34:05.341+08:00  INFO 6732 --- [app-demo] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-04T14:34:05.342+08:00  INFO 6732 --- [app-demo] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-04T14:34:05.431+08:00  INFO 6732 --- [app-demo] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-04T14:34:05.431+08:00  INFO 6732 --- [app-demo] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 3551 ms
+2026-12-04T14:34:05.802+08:00  INFO 6732 --- [app-demo] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-04T14:34:05.964+08:00  INFO 6732 --- [app-demo] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-12-04T14:34:06.031+08:00  INFO 6732 --- [app-demo] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-04T14:34:06.701+08:00  INFO 6732 --- [app-demo] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-04T14:34:06.764+08:00  INFO 6732 --- [app-demo] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-04T14:34:07.065+08:00  INFO 6732 --- [app-demo] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@75452aea
+2026-12-04T14:34:07.069+08:00  INFO 6732 --- [app-demo] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-04T14:34:08.394+08:00  INFO 6732 --- [app-demo] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-04T14:34:08.463+08:00  INFO 6732 --- [app-demo] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+>>> [AliyunSmsService] 构造器执行（它比 DIController 先创建，因为 DIController 依赖它）
+>>> [TencentSmsService] 构造器执行
+>>> DIController 构造器执行了！发生在启动阶段，且只此一次
+>>> [@PostConstruct] 构造器跑完、依赖已赋值，现在做初始化
+>>> [LogAspect] 切面类已创建
+2026-12-04T14:34:09.638+08:00  WARN 6732 --- [app-demo] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-04T14:34:10.569+08:00  INFO 6732 --- [app-demo] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 9030 (http) with context path '/'
+2026-12-04T14:34:10.600+08:00  INFO 6732 --- [app-demo] [           main] com.example.app.DemoApplication          : Started DemoApplication in 10.177 seconds (process running for 11.375)
+2026-12-04T14:34:11.440+08:00  INFO 6732 --- [app-demo] [nio-9030-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-04T14:34:11.440+08:00  INFO 6732 --- [app-demo] [nio-9030-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-04T14:34:11.442+08:00  INFO 6732 --- [app-demo] [nio-9030-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+[Filter] 收到请求: /hello
+[Filter] 收到请求: /books
+[Interceptor] Controller 前：/books（handler=HandlerMethod）
+[Interceptor] 请求完成：/books
+[Filter] 收到请求: /books
+[Interceptor] Controller 前：/books（handler=HandlerMethod）
+Hibernate: select b1_0.id,b1_0.price,b1_0.title from book b1_0
+[Interceptor] 请求完成：/books
+[Filter] 收到请求: /books
+[Interceptor] Controller 前：/books（handler=HandlerMethod）
+Hibernate: insert into book (price,title) values (?,?)
+[Interceptor] 请求完成：/books
+[Filter] 收到请求: /books
+[Interceptor] Controller 前：/books（handler=HandlerMethod）
+Hibernate: select b1_0.id,b1_0.price,b1_0.title from book b1_0
+[Interceptor] 请求完成：/books
+[Filter] 收到请求: /books
+[Interceptor] Controller 前：/books（handler=HandlerMethod）
+Hibernate: select b1_0.id,b1_0.price,b1_0.title from book b1_0
+[Interceptor] 请求完成：/books
+[Filter] 收到请求: /tx/with
+[Interceptor] Controller 前：/tx/with（handler=HandlerMethod）
+Hibernate: insert into book (price,title) values (?,?)
+Hibernate: insert into book (price,title) values (?,?)
+Hibernate: insert into book (price,title) values (?,?)
+2026-12-04T14:39:44.993+08:00  WARN 6732 --- [app-demo] [nio-9030-exec-3] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 1048, SQLState: 23000
+2026-12-04T14:39:44.993+08:00 ERROR 6732 --- [app-demo] [nio-9030-exec-3] o.h.engine.jdbc.spi.SqlExceptionHelper   : Column 'title' cannot be null
+[Interceptor] 请求完成：/tx/with
+[Filter] 收到请求: /tx/with
+[Interceptor] Controller 前：/tx/with（handler=HandlerMethod）
+Hibernate: insert into book (price,title) values (?,?)
+Hibernate: insert into book (price,title) values (?,?)
+Hibernate: insert into book (price,title) values (?,?)
+2026-12-04T14:39:58.836+08:00  WARN 6732 --- [app-demo] [nio-9030-exec-4] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 1048, SQLState: 23000
+2026-12-04T14:39:58.837+08:00 ERROR 6732 --- [app-demo] [nio-9030-exec-4] o.h.engine.jdbc.spi.SqlExceptionHelper   : Column 'title' cannot be null
+[Interceptor] 请求完成：/tx/with
+[Filter] 收到请求: /users
+[Interceptor] Controller 前：/users（handler=HandlerMethod）
+[AOP] myTarget - UserController.list(..) 耗时 55μs，返回：[]
+[Interceptor] 请求完成：/users

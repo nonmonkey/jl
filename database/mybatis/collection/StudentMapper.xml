@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!--
+    collection 一对多 —— JOIN 后把"多行"聚成 List
+
+    和 association（一对一）的区别：
+    - association：一个外层对象嵌套"一个"内层对象
+    - collection：  一个外层对象嵌套"一组"内层对象（List）
+
+    JOIN 之后，一个班级会出现多行（每个学生一行），
+    班级的列(cid/cname)在每行里重复。
+    <collection> 会识别：cid 相同的多行 → 归到同一个班级，学生各加进 List。
+
+    关键：collection 里用 <result> 指认"哪些列属于学生"，
+    MyBatis 按主键分组（column="cid" 相同的归一组）。
+-->
+<mapper namespace="database.mybatis.collection.StudentMapper">
+
+    <resultMap id="classWithStudents" type="database.mybatis.collection.ClassWithStudents">
+        <!-- 班级自己的列 -->
+        <id     column="cid"   property="id"/>
+        <result column="cname" property="className"/>
+
+        <!--
+            <collection>：一对多，往 students 这个 List 里加学生
+            property  = 外层对象的 List 属性
+            ofType    = List 里装的是什么类型（Student）
+            里面的 <result> 把学生各列映射到 Student 字段
+        -->
+        <collection property="students" ofType="database.mybatis.basic.Student">
+            <id     column="sid"    property="id"/>
+            <result column="sname"  property="name"/>
+            <result column="sage"   property="age"/>
+            <result column="sscore" property="score"/>
+        </collection>
+    </resultMap>
+
+    <select id="selectClassWithStudents" resultMap="classWithStudents">
+        SELECT
+            c.id         AS cid,
+            c.class_name AS cname,
+            s.id         AS sid,
+            s.name       AS sname,
+            s.age        AS sage,
+            s.score      AS sscore
+        FROM classes c
+        LEFT JOIN students2 s ON c.id = s.class_id
+    </select>
+
+</mapper>

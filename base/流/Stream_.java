@@ -331,7 +331,7 @@ public class Stream_ {
         // joining → 连接字符串
         String joinedNames = people.stream()
                 .map(Person::getName)
-                .collect(Collectors.joining(", ", "[", "]"));
+                .collect(Collectors.joining(" - ", "[[[", "]]]"));
         System.out.println("joining：" + joinedNames);
 
         // ========== 7. 基本类型 Stream ==========

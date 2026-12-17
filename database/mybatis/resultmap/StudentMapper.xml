@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!--
+    resultMap 多表关联 —— 一条 JOIN SQL 映射成"嵌套对象"
+
+    resultType vs resultMap：
+    - resultType：靠列名自动匹配对象字段，只适合"一张表对应一个对象"
+    - resultMap：手动指定"哪一列填到哪个字段"，适合 JOIN 多表、嵌套对象
+
+    这里 JOIN 学生表和班级表，列混在一起，用 resultType 分不清哪列属于谁。
+    用 <resultMap> 明确告诉 MyBatis：
+      学生的列(id,name,age,score) → StudentDetail 自己的字段
+      班级的列(cid,cname)          → 嵌套对象 classInfo 里
+    嵌套对象用 <association> 标签
+-->
+<mapper namespace="database.mybatis.resultmap.StudentMapper">
+
+    <!--
+        resultMap：id="studentWithClass"，type 是结果对象的类型
+        每个 <id>/<result> 指定"列名 → 对象属性"的对应
+        - <id>    = 主键列
+        - <result>= 普通列
+        - column  = 数据库列名（这里是 JOIN 后 SELECT 里起的别名）
+        - property= 对象的属性名（setter 名，忽略 get/set 前缀）
+    -->
+    <resultMap id="studentWithClass" type="database.mybatis.resultmap.StudentDetail">
+        <id     column="sid"   property="id"/>
+        <result column="sname" property="name"/>
+        <result column="sage"  property="age"/>
+        <result column="sscore" property="score"/>
+
+        <!--
+            <association>：嵌套一个对象（一对一关系）
+            property="classInfo" = 往 StudentDetail 的 classInfo 属性里塞
+            javaType            = 塞进去的是什么类型（ClassInfo）
+            它的子 <result> 把班级的列映射到 ClassInfo 的字段
+        -->
+        <association property="classInfo" javaType="database.mybatis.resultmap.ClassInfo">
+            <id     column="cid"   property="id"/>
+            <result column="cname" property="className"/>
+        </association>
+    </resultMap>
+
+    <!--
+        JOIN 查询：给每张表的列起不同的别名（sid/sname/cid/cname），
+        避免两表都有 id、name 这种列名冲突
+        resultMap 属性指向上面定义的映射规则
+    -->
+    <select id="selectStudentWithClass" resultMap="studentWithClass">
+        SELECT
+            s.id    AS sid,
+            s.name  AS sname,
+            s.age   AS sage,
+            s.score AS sscore,
+            c.id    AS cid,
+            c.class_name AS cname
+        FROM students2 s
+        LEFT JOIN classes c ON s.class_id = c.id
+        WHERE s.class_id IS NOT NULL
+    </select>
+
+</mapper>

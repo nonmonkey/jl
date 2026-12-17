@@ -1,0 +1,47 @@
+# ============================================
+# 【第 3 课】主配置文件：Spring Boot 所有配置都在这里
+# yml 格式：缩进表示层级，key: value
+# ============================================
+
+server:
+  port: 9030
+
+spring:
+  application:
+    name: app-demo
+
+  # 激活哪个 profile：加载 application-dev.yml 覆盖这里的同名配置
+  # 启动时也能覆盖：java -jar xx.jar --spring.profiles.active=prod
+  profiles:
+    active: dev
+
+  # 【第 7 课】数据源：改用本地 MySQL（原来 H2 内存库的配置见下方注释）
+  datasource:
+    url: jdbc:mysql://localhost:3306/learn_sql?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: Root123456
+
+  # ---- 原 H2 配置（想切回内存库就换回来）----
+  # datasource:
+  #   url: jdbc:h2:mem:testdb
+  #   driver-class-name: org.h2.Driver
+  #   username: sa
+  #   password: ""
+  # h2:
+  #   console:
+  #     enabled: true
+  #     path: /h2-console
+
+  jpa:
+    show-sql: true            # 控制台打印 SQL，学习期必开
+    hibernate:
+      # 连真实数据库千万不要 create-drop（会删表！）
+      # update：启动时缺表就建表、缺列就加列，不删已有数据
+      ddl-auto: update
+
+# 【第 3 课】自定义配置：被 AppProps 批量映射（prefix = app）
+app:
+  name: Spring Boot 教学项目
+  version: 1.0
+  upload-dir: D:/upload

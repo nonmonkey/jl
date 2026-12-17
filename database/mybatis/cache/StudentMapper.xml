@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!--
+    缓存演示
+
+    一级缓存（SqlSession 级）：默认开启，不用配。同一个 session 里查同一条 SQL，第二次走缓存。
+    二级缓存（namespace 级）：默认关闭，要在这个 XML 里加 <cache/> 才开启。
+                              跨 session 共享，session 关了缓存还在。
+
+    <cache/> 就是"开启这个 mapper 的二级缓存"的开关，没有它就没有二级缓存。
+    注意：二级缓存只在"查询"时生效，只要这个 mapper 里有增删改，二级缓存会被清掉。
+-->
+<mapper namespace="database.mybatis.cache.StudentMapper">
+
+    <!-- 加这一行 = 开启二级缓存 -->
+    <cache/>
+
+    <select id="selectAll" resultType="database.mybatis.basic.Student">
+        SELECT id, name, age, score FROM students_jdbc
+    </select>
+
+</mapper>

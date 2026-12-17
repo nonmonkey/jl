@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!--
+    Mapper XML —— 真正写 SQL 的地方
+    namespace = 接口的全名，MyBatis 靠它把"接口方法"和"XML 里的 SQL"绑起来
+    每个标签的 id = 接口里对应的方法名
+-->
+<mapper namespace="database.mybatis.basic.StudentMapper">
+
+    <!-- 查询所有：对应 selectAll()，resultType 告诉 MyBatis 把每行映射成 Student -->
+    <select id="selectAll" resultType="database.mybatis.basic.Student">
+        SELECT id, name, age, score FROM students_jdbc
+    </select>
+
+    <!-- 按 id 查询：对应 selectById(int id)，#{id} 是参数占位符（防注入） -->
+    <select id="selectById" parameterType="int" resultType="database.mybatis.basic.Student">
+        SELECT id, name, age, score FROM students_jdbc WHERE id = #{id}
+    </select>
+
+    <!-- 插入：对应 insert(Student)，#{name} 等取对象的属性；
+         useGeneratedKeys 让自增主键回填到 student 的 id 字段 -->
+    <insert id="insert" parameterType="database.mybatis.basic.Student"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO students_jdbc (name, age, score) VALUES (#{name}, #{age}, #{score})
+    </insert>
+
+</mapper>

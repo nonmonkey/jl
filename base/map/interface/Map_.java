@@ -47,6 +47,9 @@ import java.util.Iterator;
  * - computeIfPresent → 键存在才计算
  * - merge        → 合并值
  *
+ * 【静态方法】
+ * - ofEntries    → 用于一次性创建不可变Map，适合键值对较多的场景
+ *
  * 主要实现类：
  * - HashMap      → 基于哈希表，无序，性能最好 ⭐
  * - LinkedHashMap → 基于哈希表+链表，有序（插入顺序/访问顺序）
@@ -206,8 +209,19 @@ public class Map_ {
         }
         System.out.println("单词计数：" + wordCount);
 
-        // ========== 6. 三种 Map 实现对比 ==========
-        System.out.println("\n========== 6. 三种 Map 实现对比 ==========");
+        // ========== 6. 静态方法 ==========
+        System.out.println("\n========== 7. 静态方法 ==========");
+
+        // ofEntries
+        Map<String, Integer> map6 = Map.ofEntries(
+            Map.entry("A", 1),
+            Map.entry("B", 2),
+            Map.entry("C", 3)
+        );
+        System.out.println("ofEntries：" + map6);
+
+        // ========== 7. 三种 Map 实现对比 ==========
+        System.out.println("\n========== 7. 三种 Map 实现对比 ==========");
 
         // HashMap（无序）
         Map<String, Integer> hashMap = new HashMap<>();
@@ -233,8 +247,8 @@ public class Map_ {
         treeMap.put("D", 4);
         System.out.println("TreeMap（自然排序）：" + treeMap);
 
-        // ========== 7. 注意事项 ==========
-        System.out.println("\n========== 7. 注意事项 ==========");
+        // ========== 8. 注意事项 ==========
+        System.out.println("\n========== 8. 注意事项 ==========");
 
         // ⚠️ 注意1：Map 不继承 Collection
         System.out.println("⚠️ Map 独立于 Collection 体系");

@@ -1,0 +1,7 @@
+# 生产环境配置
+logging:
+  level:
+    com.example.app: INFO
+
+app:
+  version: 1.0-prod
